@@ -81,6 +81,10 @@ export function CareerRail({
   );
   const wide = useWide();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const rows = useRef(new Map<string, HTMLLIElement>());
+  // Set by a tap on a phone row. The panel above may close as this one opens,
+  // which moves the page, so the tapped row is brought back to the top.
+  const [rowTapped, setRowTapped] = useState<string | null>(null);
   const active = Math.max(
     0,
     stops.findIndex((stop) => stop.slug === activeSlug),
@@ -96,6 +100,12 @@ export function CareerRail({
     window.addEventListener("hashchange", pick);
     return () => window.removeEventListener("hashchange", pick);
   }, [stops]);
+
+  useEffect(() => {
+    if (!rowTapped) return;
+    rows.current.get(rowTapped)?.scrollIntoView({ block: "start" });
+    setRowTapped(null);
+  }, [rowTapped]);
 
   function choose(slug: string) {
     const next = stops.findIndex((stop) => stop.slug === slug);
@@ -231,6 +241,10 @@ export function CareerRail({
             <li
               key={panel.slug}
               id={`experience-${panel.slug}`}
+              ref={(el) => {
+                if (el) rows.current.set(panel.slug, el);
+                else rows.current.delete(panel.slug);
+              }}
               {...(asTabs
                 ? {
                     role: "tabpanel",
@@ -246,7 +260,10 @@ export function CareerRail({
                 type="button"
                 aria-expanded={isActive}
                 aria-controls={bodyId}
-                onClick={() => choose(panel.slug)}
+                onClick={() => {
+                  choose(panel.slug);
+                  setRowTapped(panel.slug);
+                }}
                 className="metro-row flex min-h-16 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left sm:hidden"
               >
                 <span className="flex min-w-0 flex-col gap-0.5">
