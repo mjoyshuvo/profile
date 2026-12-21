@@ -83,8 +83,10 @@ export function CareerRail({
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const rows = useRef(new Map<string, HTMLLIElement>());
   // Set by a tap on a phone row. The panel above may close as this one opens,
-  // which moves the page, so the tapped row is brought back to the top.
-  const [rowTapped, setRowTapped] = useState<string | null>(null);
+  // which moves the page, so once that render lands the tapped row is brought
+  // back to the top. A ref, not state: it only says what to do after the next
+  // commit, and clearing it must not cause a render of its own.
+  const rowTapped = useRef<string | null>(null);
   const active = Math.max(
     0,
     stops.findIndex((stop) => stop.slug === activeSlug),
@@ -102,10 +104,11 @@ export function CareerRail({
   }, [stops]);
 
   useEffect(() => {
-    if (!rowTapped) return;
-    rows.current.get(rowTapped)?.scrollIntoView({ block: "start" });
-    setRowTapped(null);
-  }, [rowTapped]);
+    const slug = rowTapped.current;
+    if (!slug) return;
+    rowTapped.current = null;
+    rows.current.get(slug)?.scrollIntoView({ block: "start" });
+  });
 
   function choose(slug: string) {
     const next = stops.findIndex((stop) => stop.slug === slug);
@@ -260,9 +263,14 @@ export function CareerRail({
                 type="button"
                 aria-expanded={isActive}
                 aria-controls={bodyId}
-                onClick={() => {
+                onClick={(event) => {
+                  // The open row renders nothing new, so it scrolls now.
+                  if (isActive) {
+                    event.currentTarget.closest("li")?.scrollIntoView({ block: "start" });
+                    return;
+                  }
+                  rowTapped.current = panel.slug;
                   choose(panel.slug);
-                  setRowTapped(panel.slug);
                 }}
                 className="metro-row flex min-h-16 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left sm:hidden"
               >
