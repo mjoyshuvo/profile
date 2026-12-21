@@ -1,5 +1,6 @@
 import { Compass } from "lucide-react";
 import { pillars } from "@/content/identity";
+import { skillIcons } from "./SkillIcons";
 import { IdentityStack } from "./IdentityStack";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
@@ -11,14 +12,32 @@ import { Section } from "./Section";
  * beside the stack. Everything is rendered here, on the server; IdentityStack
  * only decides which panel shows.
  */
+// Each bar is the time since that discipline started, as a share of the
+// longest one, so the base layer is always full. Worked out once, when the
+// page is built.
+const builtAt = Date.now();
+const spans = pillars.map((p) => builtAt - Date.parse(p.since));
+const longest = Math.max(...spans);
+
 export function Identity() {
+
   // Pillars are listed Backend → Data → AI; the stack draws them top-down.
   const layers = pillars
-    .map(({ eyebrow, icon: Icon, title, body, tags }, i) => ({
+    .map(({ eyebrow, icon: Icon, title, body, tags, since, places, tools }, i) => ({
       key: eyebrow.toLowerCase().replace(/[^a-z]+/g, "-"),
       label: `Layer ${i + 1}`,
       eyebrow,
-      icon: <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />,
+      since: since.slice(0, 4),
+      places,
+      share: Math.max(spans[i] / longest, 0.06),
+      tools: tools.map((name) => {
+        const Tool = skillIcons[name];
+        return {
+          name,
+          icon: Tool ? <Tool className="h-4 w-4" aria-hidden="true" /> : null,
+        };
+      }),
+      icon: <Icon className="h-5 w-5" aria-hidden="true" />,
       panel: (
         <div className="flex flex-col gap-4">
           <p className="font-display text-[0.6875rem] font-semibold tracking-[0.14em] text-teal uppercase">

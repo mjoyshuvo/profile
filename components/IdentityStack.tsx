@@ -9,6 +9,14 @@ export type Layer = {
   /** "Layer 2". */
   label: string;
   eyebrow: string;
+  /** Start year, shown in the slab's eyebrow. */
+  since: string;
+  /** Where the work was done; shown after the year from `sm` up. */
+  places: string[];
+  /** Time since `since` as a share of the longest layer's, 0–1. */
+  share: number;
+  /** Skill glyphs on the slab's right edge. */
+  tools: { name: string; icon: ReactNode }[];
   icon: ReactNode;
   panel: ReactNode;
 };
@@ -92,22 +100,39 @@ export function IdentityStack({
                   : {})}
                 {...(isActive ? { "data-active": "" } : {})}
                 onClick={() => setActive(layer.key)}
-                className={`layer-slab flex h-20 items-center gap-4 rounded-[1.375rem] border px-5 text-left sm:h-24 sm:px-7 ${WIDTHS[i] ?? "w-full"}`}
+                className={`layer-slab flex h-16 items-center gap-3 rounded-[1.25rem] border px-3.5 text-left sm:h-[4.5rem] sm:gap-4 sm:px-6 ${WIDTHS[i] ?? "w-full"}`}
               >
-                <span className="layer-glyph grid h-11 w-11 shrink-0 place-items-center rounded-2xl sm:h-12 sm:w-12">
+                <span className="layer-glyph grid h-10 w-10 shrink-0 place-items-center rounded-xl">
                   {layer.icon}
                 </span>
                 <span className="flex min-w-0 flex-col gap-0.5">
-                  <span className="font-display text-[0.6875rem] font-semibold tracking-[0.14em] uppercase opacity-80">
-                    {layer.label}
+                  <span className="truncate font-display text-[0.625rem] font-semibold tracking-[0.12em] uppercase opacity-80">
+                    Since {layer.since}
+                    <span className="hidden sm:inline">
+                      {layer.places.map((place) => " · " + place).join("")}
+                    </span>
                   </span>
-                  <span className="font-display text-lg font-bold tracking-[-0.02em] sm:text-xl">
+                  <span className="font-display text-[0.9375rem] leading-tight font-bold tracking-[-0.02em] whitespace-nowrap sm:text-lg">
                     {layer.eyebrow}
                   </span>
+                  <span aria-hidden="true" className="layer-track mt-1 block h-[3px] w-20 rounded-full sm:w-28">
+                    <span
+                      className="layer-fill block h-full rounded-full"
+                      style={{ width: Math.round(layer.share * 100) + "%" }}
+                    />
+                  </span>
+                </span>
+                <span className="layer-tools ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+                  {layer.tools.map((tool) => (
+                    <span key={tool.name} title={tool.name} className="grid h-6 w-6 place-items-center rounded-md last:hidden sm:h-7 sm:w-7 sm:rounded-lg sm:last:grid">
+                      {tool.icon}
+                      <span className="sr-only">{tool.name}</span>
+                    </span>
+                  ))}
                 </span>
               </button>
               {i < layers.length - 1 ? (
-                <span aria-hidden="true" className="layer-link relative h-9 w-28 sm:h-11">
+                <span aria-hidden="true" className="layer-link relative h-6 w-28 sm:h-8">
                   <span className="layer-wire left-8" />
                   <span className="layer-wire right-8" />
                   <span className="layer-bit left-[1.8125rem]" />

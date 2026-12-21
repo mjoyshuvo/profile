@@ -1359,16 +1359,16 @@ html:not(.js) .rec-counter {
 .pv-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 1.4s var(--ease-soft);
-  transition-delay: calc(0.1s + var(--k, 0) * 0.12s);
+  transition: stroke-dashoffset 2.1s var(--ease-soft);
+  transition-delay: calc(0.15s + var(--k, 0) * 0.18s);
 }
 
 .pv-fade {
-  transition: opacity 0.8s var(--ease-soft) 0.5s;
+  transition: opacity 1.2s var(--ease-soft) 0.75s;
 }
 
 .pv-fade.pv-late {
-  transition-delay: 1.2s;
+  transition-delay: 1.8s;
 }
 
 .pv-pop,
@@ -1377,9 +1377,9 @@ html:not(.js) .rec-counter {
 .pv-row {
   transform-box: fill-box;
   transition:
-    opacity 0.5s var(--ease-soft),
-    transform 0.6s var(--ease-spring);
-  transition-delay: calc(0.4s + var(--k, 0) * 0.06s);
+    opacity 0.75s var(--ease-soft),
+    transform 0.9s var(--ease-spring);
+  transition-delay: calc(0.6s + var(--k, 0) * 0.09s);
 }
 
 .pv-pop,
@@ -1392,7 +1392,7 @@ html:not(.js) .rec-counter {
 }
 
 .pv-row {
-  transition-delay: calc(0.3s + var(--k, 0) * 0.14s);
+  transition-delay: calc(0.45s + var(--k, 0) * 0.21s);
 }
 
 .js [data-reveal]:not([data-revealed]) .pv-draw {
@@ -1424,8 +1424,8 @@ html:not(.js) .rec-counter {
 .pv-eq {
   transform-box: fill-box;
   transform-origin: bottom center;
-  animation: pv-eq 2.4s var(--ease-soft) infinite;
-  animation-delay: calc(var(--k, 0) * -0.23s);
+  animation: pv-eq 3.6s var(--ease-soft) infinite;
+  animation-delay: calc(var(--k, 0) * -0.345s);
 }
 
 @keyframes pv-eq {
@@ -1442,7 +1442,7 @@ html:not(.js) .rec-counter {
 }
 
 .pv-march {
-  animation: pv-march 0.9s linear infinite;
+  animation: pv-march 1.35s linear infinite;
 }
 
 @keyframes pv-march {
@@ -1452,7 +1452,7 @@ html:not(.js) .rec-counter {
 }
 
 .pv-breathe {
-  animation: pv-breathe 3.2s var(--ease-soft) infinite;
+  animation: pv-breathe 4.8s var(--ease-soft) infinite;
 }
 
 @keyframes pv-breathe {
@@ -1464,8 +1464,8 @@ html:not(.js) .rec-counter {
 .pv-packet {
   /* The path is set inline, one per series. */
   offset-rotate: 0deg;
-  animation: pv-packet 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  animation-delay: calc(var(--k, 0) * -0.75s);
+  animation: pv-packet 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: calc(var(--k, 0) * -1.125s);
 }
 
 @keyframes pv-packet {
@@ -1486,7 +1486,7 @@ html:not(.js) .rec-counter {
 .pv-pulse {
   transform-box: fill-box;
   transform-origin: center;
-  animation: pv-pulse 2s var(--ease-soft) infinite;
+  animation: pv-pulse 3s var(--ease-soft) infinite;
 }
 
 @keyframes pv-pulse {
@@ -1506,8 +1506,8 @@ html:not(.js) .rec-counter {
   );
   offset-rotate: 0deg;
   opacity: 0;
-  transition: opacity 0.3s var(--ease-soft);
-  animation: pv-scan 3.2s var(--ease-soft) infinite alternate paused;
+  transition: opacity 0.45s var(--ease-soft);
+  animation: pv-scan 4.8s var(--ease-soft) infinite alternate paused;
 }
 
 .proj-card:hover .pv-scan {
@@ -1531,7 +1531,7 @@ html:not(.js) .rec-counter {
   offset-rotate: 0deg;
   offset-distance: 58%;
   /* The negative delay parks the paused run at the same 58%. */
-  animation: pv-bus 5s linear -2.9s infinite paused;
+  animation: pv-bus 7.5s linear -4.35s infinite paused;
 }
 
 .proj-card:hover .pv-bus {
@@ -1551,7 +1551,7 @@ html:not(.js) .rec-counter {
    products while the card is under the pointer. It is drawn on Reports, and
    the negative delay parks the paused run there too. */
 .pv-tab {
-  animation: pv-tab 4s var(--ease-soft) -3.5s infinite paused;
+  animation: pv-tab 6s var(--ease-soft) -5.25s infinite paused;
 }
 
 .proj-card:hover .pv-tab {
@@ -1594,7 +1594,7 @@ html:not(.js) .rec-counter {
 /* The search caret blinks. */
 
 .pv-caret {
-  animation: pv-caret 1.1s steps(1) infinite;
+  animation: pv-caret 1.65s steps(1) infinite;
 }
 
 @keyframes pv-caret {
@@ -1764,7 +1764,7 @@ html:not(.js) .metro-row {
   [data-reveal-hold][data-revealed]
   .ruler-tick[data-in]
   .ruler-bar {
-  animation: ruler-lit 0.4s var(--ease-spring) calc(0.25s + var(--k, 0) * 0.9s)
+  animation: ruler-lit 0.6s var(--ease-spring) calc(0.375s + var(--k, 0) * 1.35s)
     backwards;
 }
 
@@ -1773,7 +1773,7 @@ html:not(.js) .metro-row {
   > li[data-active]
   [data-reveal-hold][data-revealed]
   .ruler-head {
-  animation: ruler-run 1.15s var(--ease-soft) 0.25s backwards;
+  animation: ruler-run 1.725s var(--ease-soft) 0.375s backwards;
 }
 
 /* Until its ruler reaches the screen, it waits on the first frame of its
@@ -2120,11 +2120,11 @@ html:not(.js) .layer-stack {
   transform: perspective(1000px) rotateX(14deg);
   box-shadow: 0 10px 24px -20px rgb(26 26 26 / 0.35);
   transition:
-    transform 0.6s var(--ease-spring),
-    background-color 0.4s var(--ease-soft),
-    color 0.4s var(--ease-soft),
-    border-color 0.4s var(--ease-soft),
-    box-shadow 0.5s var(--ease-soft);
+    transform 0.9s var(--ease-spring),
+    background-color 0.6s var(--ease-soft),
+    color 0.6s var(--ease-soft),
+    border-color 0.6s var(--ease-soft),
+    box-shadow 0.75s var(--ease-soft);
 }
 
 .layer-slab:hover {
@@ -2144,12 +2144,43 @@ html:not(.js) .layer-stack {
   background: var(--teal-wash);
   color: var(--teal);
   transition:
-    background-color 0.4s var(--ease-soft),
-    color 0.4s var(--ease-soft);
+    background-color 0.6s var(--ease-soft),
+    color 0.6s var(--ease-soft);
 }
 
 .layer-slab[data-active] .layer-glyph {
   background: color-mix(in oklab, var(--on-teal) 16%, transparent);
+  color: var(--on-teal);
+}
+
+.layer-track {
+  background: var(--rule);
+  transition: background-color 0.6s var(--ease-soft);
+}
+
+.layer-fill {
+  background: var(--teal);
+  transition: background-color 0.6s var(--ease-soft);
+}
+
+.layer-tools > * {
+  border: 1px solid var(--rule);
+  color: var(--teal);
+  transition:
+    border-color 0.6s var(--ease-soft),
+    color 0.6s var(--ease-soft);
+}
+
+.layer-slab[data-active] .layer-track {
+  background: color-mix(in oklab, var(--on-teal) 25%, transparent);
+}
+
+.layer-slab[data-active] .layer-fill {
+  background: var(--on-teal);
+}
+
+.layer-slab[data-active] .layer-tools > * {
+  border-color: color-mix(in oklab, var(--on-teal) 30%, transparent);
   color: var(--on-teal);
 }
 
@@ -2167,11 +2198,11 @@ html:not(.js) .layer-stack {
   height: 0.5rem;
   border-radius: 999px;
   background: var(--teal);
-  animation: layer-travel 1.8s ease-in-out infinite;
+  animation: layer-travel 2.7s ease-in-out infinite;
 }
 
 .layer-bit-late {
-  animation-delay: 0.9s;
+  animation-delay: 1.35s;
   animation-direction: reverse;
 }
 
@@ -2201,7 +2232,7 @@ html:not(.js) .layer-stack {
 
 .js .layer-panel[data-active] {
   display: block;
-  animation: layer-in 0.5s var(--ease-soft);
+  animation: layer-in 0.75s var(--ease-soft);
 }
 
 @keyframes layer-in {
