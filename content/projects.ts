@@ -58,7 +58,7 @@ export const projects: Project[] = [
     gist: "The pipelines, APIs and agent tooling behind Veyt's published curves for green-energy markets.",
     product:
       "Veyt sells market intelligence across every green-energy market it covers — carbon, guarantees of origin, power purchase agreements and renewable fuels. Traders and analysts act on the published curves the same day they land.",
-    work: "I architected the ingestion layer that reaches dozens of external registries and APIs, and I build and run the pipelines feeding all of it: Python ETL publishing timeseries, timeseries groups and forecast curves from upstream sources that each define a schedule and a format differently, orchestrated with Prefect and shipped to Cloud Run through GitHub Actions — including the sources that publish nothing and have to be scraped with BeautifulSoup and Playwright. I cut processing time on the slowest jobs by 50% with multiprocessing and by removing the code paths that forced them to run serially, and took 40% off build times by reworking the Docker layers. On the timeseries API I rewrote the queries and indexes — one core lookup went from reading 1,141 rows to 19, and from 99.4 ms to 0.193 ms — which took database compute from ~1.75 to ~0.91 CU-h an hour. I also build the REST APIs the platform exposes, and the MCP servers that give agents authenticated, typed access to the same systems.",
+    work: "I architected the ingestion layer that reaches dozens of external registries and APIs, and I build and run the pipelines feeding all of it: Python ETL publishing timeseries, timeseries groups and forecast curves from upstream sources that each define a schedule and a format differently, orchestrated with Prefect and shipped to Cloud Run through GitHub Actions — including the sources that publish nothing and have to be scraped with BeautifulSoup and Playwright. I cut processing time on the slowest jobs by 50% with multiprocessing and by removing the code paths that forced them to run serially, and took 40% off build times by reworking the Docker layers. On the timeseries API I rewrote the queries and indexes — one core lookup went from reading 1,141 rows to 19, and from 99.4 ms to 0.193 ms — which took database compute from ~1.75 to ~0.91 CU-h an hour. I added a shared rate limiter and circuit breaker to the ENTSO-E pipelines, and moved THEMA, the quarterly power-market model, onto Prefect flows that start and stop their own machines, cutting a quarter's compute from ~$686 to $142. I also build the REST APIs the platform exposes, and the MCP servers that give agents authenticated, typed access to the same systems.",
     visual: "timeseries",
     stats: [
       { before: "100%", after: "50%", label: "runtime, slowest jobs" },
@@ -82,6 +82,7 @@ export const projects: Project[] = [
       "Redis",
       "Docker",
       "GCP Cloud Run",
+      "AWS EC2",
     ],
   },
   {

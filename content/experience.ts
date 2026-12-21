@@ -81,6 +81,8 @@ export const experience: Role[] = [
           "Designed agentic workflows that take the repetitive work off the team — the recurring tasks that quietly consumed hours every week now run themselves.",
           "Hardened a production auto-fix agent across ~50 automated repairs, closing the gaps in how it checked its own work and lifting the unattended fix rate towards 85%.",
           "Set the technical direction for data engineering work across the Veyt account.",
+          "Built a shared rate limiter and circuit breaker for the 11 ENTSO-E pipelines, so demo and production stay under one API token's limit and an outage ends the run instead of retrying each task for 33 minutes.",
+          "Moved THEMA, Veyt's quarterly power-market model, from an always-on server (46% idle) to Prefect flows that start and stop their own machines, cutting a quarter's compute from ~$686 to $142.",
           "Built an HR agent for Cefalo at a company hackathon — an MCP-based RAG pipeline over the policy documents and the employee database, on LangChain, LangGraph, Pinecone, FastAPI and a local Ollama model.",
         ],
       },
